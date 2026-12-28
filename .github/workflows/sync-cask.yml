@@ -1,0 +1,61 @@
+name: Sync Takt Homebrew Cask
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Optional stable release tag (e.g. v0.2.103)
+        required: false
+        type: string
+        default: ''
+  repository_dispatch:
+    types: [takt-release]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-cask
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Sync Casks/takt.rb from ljiulong/takt-releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          EVENT_TAG: ${{ github.event.client_payload.tag }}
+        run: |
+          tag="${INPUT_TAG:-${EVENT_TAG:-}}"
+          if [[ -n "$tag" ]]; then
+            node scripts/sync-cask.mjs --tag "$tag"
+          else
+            node scripts/sync-cask.mjs
+          fi
+
+      - name: Verify Cask Ruby syntax
+        run: ruby -c Casks/takt.rb
+
+      - name: Commit and push updated cask
+        run: |
+          if git diff --quiet Casks/takt.rb; then
+            echo "No cask changes."
+            exit 0
+          fi
+          version="$(sed -n 's/^  version "\([^"]*\)"/\1/p' Casks/takt.rb | head -n 1)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/takt.rb
+          git commit -m "chore(cask): bump takt to v${version}"
+          git push origin main

@@ -1,6 +1,6 @@
 cask "takt" do
-  version "0.2.103"
-  sha256 "6b2ec02b7c884a27726069004633dd6254858bda45a80b1131c64428b2c4532b"
+  version "0.2.104"
+  sha256 "ead6455418c2275f535997192b045edfe1825c60b3696605df8603a415de4c31"
 
   url "https://github.com/ljiulong/takt-releases/releases/download/v#{version}/Takt-#{version}-mac-arm64.dmg"
   name "Takt"

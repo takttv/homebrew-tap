@@ -1,4 +1,4 @@
-# homebrew-takt
+# homebrew-tap
 
 Official Homebrew Tap for **醒木 · Takt** (macOS desktop app).
 
@@ -9,16 +9,16 @@ Installations download directly from GitHub Releases ([`ljiulong/takt-releases`]
 ## 安装 / Install
 
 ```bash
-brew install --cask ljiulong/takt/takt
+brew install --cask takttv/tap/takt
 ```
 
 > 支持 macOS 12 及以上（Apple Silicon / M 系列芯片）。  
-> 如 Homebrew 提示需要信任第三方 tap，可执行：`brew trust --cask ljiulong/takt/takt`。
+> 如 Homebrew 提示需要信任第三方 tap，可执行：`brew trust --cask takttv/tap/takt`。
 
 ## 升级 / Upgrade
 
 ```bash
-brew upgrade --cask ljiulong/takt/takt
+brew upgrade --cask takttv/tap/takt
 ```
 
 应用内同样支持自动更新。/ In-app auto-updates are also supported.

@@ -2,8 +2,7 @@ cask "takt" do
   version "0.2.103"
   sha256 "6b2ec02b7c884a27726069004633dd6254858bda45a80b1131c64428b2c4532b"
 
-  url "https://github.com/ljiulong/takt-releases/releases/download/v#{version}/Takt-#{version}-mac-arm64.dmg",
-      verified: "github.com/ljiulong/takt-releases/"
+  url "https://github.com/ljiulong/takt-releases/releases/download/v#{version}/Takt-#{version}-mac-arm64.dmg"
   name "Takt"
   name "醒木 · Takt"
   desc "Local-first infinite-canvas AI video, short drama, and motion comic studio"
@@ -16,7 +15,7 @@ cask "takt" do
 
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "Takt.app"
 

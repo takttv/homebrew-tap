@@ -99,21 +99,19 @@ function renderCask({ version, armSha256, x64Sha256 }) {
         `  sha256 arm:   "${armSha256}",`,
         `         intel: "${x64Sha256}"`,
         '',
-        `  url "https://github.com/${REPO}/releases/download/v#{version}/Takt-#{version}-mac-#{arch}.dmg",`,
-        `      verified: "github.com/${REPO}/"`,
+        `  url "https://github.com/${REPO}/releases/download/v#{version}/Takt-#{version}-mac-#{arch}.dmg"`,
       ]
     : [
         'cask "takt" do',
         `  version "${version}"`,
         `  sha256 "${armSha256}"`,
         '',
-        `  url "https://github.com/${REPO}/releases/download/v#{version}/Takt-#{version}-mac-arm64.dmg",`,
-        `      verified: "github.com/${REPO}/"`,
+        `  url "https://github.com/${REPO}/releases/download/v#{version}/Takt-#{version}-mac-arm64.dmg"`,
       ];
 
   const dependsLines = hasIntel
-    ? ['  depends_on macos: ">= :monterey"']
-    : ['  depends_on arch: :arm64', '  depends_on macos: ">= :monterey"'];
+    ? ['  depends_on macos: :monterey']
+    : ['  depends_on arch: :arm64', '  depends_on macos: :monterey'];
 
   return [
     ...headerLines,
